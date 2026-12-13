@@ -44,3 +44,10 @@ python tests/smoke_ui.py      # every page renders, friendly state when a model 
 - Recognition speed depends on your CPU. On a slow computer the partial text lags behind the speech (the "Jeda proses" line under the timer shows the most recent delay).
 - Feedback is a phrase checklist (rules), not AI: it can miss good answers and does not judge delivery, pronunciation, confidence or suitability.
 - Fonts load from Google Fonts when online and fall back to system fonts offline.
+
+## Model selection
+The model was chosen by comparing Whisper, Wav2Vec2, MMS-1B and Vosk on my own recordings
+(15 train / 5 test per language, see the notebook `asr_comparison_en_id.ipynb`).
+Whisper small had the lowest WER on the test set (EN 3.47%, ID 2.14%; offline, openai-whisper, 5 files per language).
+The app uses the same model family through faster-whisper (int8, chunked streaming), so its numbers
+differ and are measured separately with `evaluation/wer_evaluation.py`.
